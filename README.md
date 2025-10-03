@@ -25,7 +25,7 @@ A full-featured, real-time Markdown editor and preview application built with Re
 
 ## Live Demo
 
-**Live Application**: [https://your-app.vercel.app](https://markdown-preview-app-virid.vercel.app/)
+**Live Application**: [https://markdown-preview-app-virid.vercel.app/](https://markdown-preview-app-virid.vercel.app/)
 
 ## Requirements Met
 
