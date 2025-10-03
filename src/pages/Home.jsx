@@ -34,7 +34,7 @@ A **real-time** markdown editor with live preview. Start typing to see the magic
 ### Links and Images
 [Visit GitHub](https://github.com)
 
-![Placeholder Image](https://via.placeholder.com/400x200)
+![Placeholder Image](https://avatar.iran.liara.run/public)
 
 ### Code Examples
 Inline code: \`const x = 10;\`

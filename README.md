@@ -82,4 +82,3 @@ cd markdown-preview-app
 
 ---
 
-Do you want me to also **standardize headings** (e.g., make them all sentence case or title case) so it looks extra polished?

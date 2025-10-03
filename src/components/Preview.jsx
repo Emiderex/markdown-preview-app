@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-
 /**
  * Preview Component - Rendered Markdown display
  * Requirements met:
