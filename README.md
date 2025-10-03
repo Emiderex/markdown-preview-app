@@ -252,7 +252,7 @@ Deploy the `dist/` folder to Netlify.
 ## Author
 
 * **Name:** Emmanuel Ajibola
-* **GitHub:** [@Emderex](https://github.com/Emiderex)
+* **GitHub:** [@Emiderex](https://github.com/Emiderex)
 * **Email:** [ajbolae123@gmail.com](mailto:ajbolae123@gmail.com)
 
 ---
