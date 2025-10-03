@@ -29,7 +29,7 @@ A full-featured, real-time Markdown editor and preview application built with Re
 
 ## Requirements Met
 
-* **Core Functionality**: 50/50 marks
+* **Core Functionality**:
 
   * Markdown input and real-time preview
   * Proper rendering of all Markdown elements
@@ -38,7 +38,7 @@ A full-featured, real-time Markdown editor and preview application built with Re
   * Custom 404 page
   * Loading states
 
-* **UI/UX**: 15/15 marks
+* **UI/UX**: 
 
   * Semantic HTML with ARIA attributes
   * Responsive design (mobile-first)
@@ -46,7 +46,7 @@ A full-featured, real-time Markdown editor and preview application built with Re
   * Professional appearance
   * Keyboard navigation support
 
-* **Bonus Features**: 10/10 marks
+* **Bonus Features**: 
 
   * Syntax highlighting with CodeMirror
   * File upload/download operations
