@@ -62,34 +62,3 @@ pre code {
   padding: 0 !important;
   font-family: 'Courier New', monospace;
 }
-
-/* Resizable split pane */
-.split-container {
-  display: flex;
-  overflow: hidden;
-}
-
-.resizable-pane {
-  position: relative;
-  overflow: hidden;
-}
-
-.resize-handle {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 8px;
-  height: 100%;
-  cursor: col-resize;
-  background-color: #e5e7eb;
-  transition: background-color 0.2s;
-  z-index: 10;
-}
-
-.resize-handle:hover {
-  background-color: #3b82f6;
-}
-
-.resize-handle:active {
-  background-color: #2563eb;
-}
