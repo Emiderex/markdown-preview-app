@@ -5,7 +5,7 @@ import { Toolbar } from '../components/Toolbar';
 import { useMarkdown } from '../hooks/useMarkdown';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 
-const INITIAL_MARKDOWN = `# Welcome to Markdown Preview! 🚀
+const INITIAL_MARKDOWN = `# Welcome to Emmanuel's Markdown Preview! 
 
 ## What is this?
 A **real-time** markdown editor with live preview. Start typing to see the magic!
@@ -65,7 +65,7 @@ console.log(greet('World'));
 
 ---
 
-**Start editing** to see your changes in real-time! 🎉
+**Start editing** to see your changes in real-time!
 `;
 
 /**
