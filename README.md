@@ -257,17 +257,9 @@ Deploy the `dist/` folder to Netlify.
 
 ---
 
-##  License
-
-This project was created for **educational purposes** as part of a frontend development course.
-
----
-
 # Acknowledgments
 
 * Course instructor: **[@Oluwasetemi](https://github.com/oluwasetemi)**
 * Markdown parsing: **Marked.js**
 * Icons: **Lucide React**
 * Styling: **Tailwind CSS**
-
-```
