@@ -45,3 +45,31 @@
 del, s {
   text-decoration: line-through !important;
 }
+
+/* GitHub-style code blocks */
+pre {
+  background-color: #f6f8fa !important;
+  color: #24292f !important;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+pre code {
+  background-color: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border: none;
+}
+
+code {
+  background-color: rgba(175, 184, 193, 0.2);
+  color: #24292f;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 85%;
+  font-family: ui-monospace, monospace;
+}
