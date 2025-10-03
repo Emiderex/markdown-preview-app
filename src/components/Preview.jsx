@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, memo } from 'react';
+
 /**
  * Preview Component - Rendered Markdown display
  * Requirements met:
@@ -6,7 +7,7 @@ import { useEffect, useRef } from 'react';
  * - Proper display of all Markdown elements
  * - Semantic HTML with ARIA attributes
  */
-export const Preview = ({ html, isLoading = false }) => {
+const PreviewComponent = ({ html, isLoading = false }) => {
   const previewRef = useRef(null);
 
   // Auto-scroll to bottom on new content (optional UX improvement)
@@ -67,3 +68,5 @@ export const Preview = ({ html, isLoading = false }) => {
     </div>
   );
 };
+
+export const Preview = memo(PreviewComponent);
