@@ -2,7 +2,7 @@
 
 A full-featured, real-time Markdown editor and preview application built with React 19, showcasing modern frontend development practices.
 
-![Markdown Preview Screenshot](./screenshots/main.png)
+![Markdown Preview Screenshot](./src/assets/markdown.png)
 
 ## Features
 
@@ -25,7 +25,7 @@ A full-featured, real-time Markdown editor and preview application built with Re
 
 ## Live Demo
 
-**Live Application**: [https://your-app.vercel.app](https://your-app.vercel.app)
+**Live Application**: [https://your-app.vercel.app](https://markdown-preview-app-virid.vercel.app/)
 
 ## Requirements Met
 
