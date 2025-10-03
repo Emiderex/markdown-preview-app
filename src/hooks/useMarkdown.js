@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { parseMarkdown } from '../utils/markdownParser';
 import { useDebounce } from './useDebounce';
 
