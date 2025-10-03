@@ -41,12 +41,11 @@
   outline-offset: 2px;
 }
 
-/* Make sure strikethrough is visible */
+/* Strikethrough */
 del, s {
   text-decoration: line-through !important;
 }
 
-/* GitHub-style code blocks */
 /* Dark code blocks with visible text */
 pre {
   background-color: #1e293b !important; /* Dark blue-gray */
@@ -62,4 +61,35 @@ pre code {
   color: #f1f5f9 !important; /* Light text */
   padding: 0 !important;
   font-family: 'Courier New', monospace;
+}
+
+/* Resizable split pane */
+.split-container {
+  display: flex;
+  overflow: hidden;
+}
+
+.resizable-pane {
+  position: relative;
+  overflow: hidden;
+}
+
+.resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  background-color: #e5e7eb;
+  transition: background-color 0.2s;
+  z-index: 10;
+}
+
+.resize-handle:hover {
+  background-color: #3b82f6;
+}
+
+.resize-handle:active {
+  background-color: #2563eb;
 }

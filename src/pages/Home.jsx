@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { Editor } from '../components/Editor';
 import { Preview } from '../components/Preview';
 import { Toolbar } from '../components/Toolbar';
@@ -7,92 +7,43 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 
 const INITIAL_MARKDOWN = `# Welcome to Emmanuel's Markdown Preview! 
 
-## What is this?
-A **real-time** markdown editor with live preview. Start typing to see the magic!
+## Features
+- **Bold**
+- *Italic*
+- ~~Strikethrough~~
+- [Link](https://github.com)
+- \`Inline code\`
 
-## Features Demonstrated
-
-### Text Formatting
-- **Bold text** with double asterisks
-- *Italic text* with single asterisks  
-- ***Bold and italic*** with triple asterisks
-- ~~Strikethrough~~ with double tildes
-
-### Lists
-#### Unordered List
-- Item 1
-- Item 2
-  - Nested item 2.1
-  - Nested item 2.2
-- Item 3
-
-#### Ordered List
-1. First item
-2. Second item
-3. Third item
-
-### Links and Images
-[Visit GitHub](https://github.com)
-
-![Placeholder Image](https://avatar.iran.liara.run/public?v=2)
-
-### Code Examples
-Inline code: \`const x = 10;\`
-
-Code block:
 \`\`\`javascript
-function greet(name) {
-  return \`Hello, \${name}!\`;
-}
-
-console.log(greet('World'));
+console.log("Hello World!");
 \`\`\`
-
-### Blockquote
-> "The only way to do great work is to love what you do."  
-> — Steve Jobs
-
-### Horizontal Rule
----
-
-### Table
-| Feature | Status |
-|---------|--------|
-| Headings | ✅ |
-| Lists | ✅ |
-| Code Blocks | ✅ |
-| Links | ✅ |
-
----
-
-**Start editing** to see your changes in real-time!
 `;
 
-/**
- * Home Page - Main application
- * Combines all components and features
- */
 export const Home = () => {
-  // Hooks
+  // Local storage + markdown state
   const [savedMarkdown, setSavedMarkdown] = useLocalStorage(
-    'markdown-content', 
+    'markdown-content',
     INITIAL_MARKDOWN
   );
   const { markdown, html, setMarkdown, isLoading } = useMarkdown(savedMarkdown);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
-  // Track unsaved changes
+  // ✅ Resizing state
+  const [editorWidth, setEditorWidth] = useState(50); // default 50%
+  const [isResizing, setIsResizing] = useState(false);
+  const containerRef = useRef(null);
+
+  // Handle markdown change
   const handleMarkdownChange = useCallback((newMarkdown) => {
     setMarkdown(newMarkdown);
     setHasUnsavedChanges(newMarkdown !== savedMarkdown);
   }, [setMarkdown, savedMarkdown]);
 
-  // Save to local storage
+  // Save
   const handleSave = useCallback(() => {
     setSavedMarkdown(markdown);
     setHasUnsavedChanges(false);
-    
-    // Show success feedback
+
     const toast = document.createElement('div');
     toast.className = 'fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-fade-in';
     toast.textContent = '✓ Saved to local storage!';
@@ -100,15 +51,15 @@ export const Home = () => {
     setTimeout(() => toast.remove(), 2000);
   }, [markdown, setSavedMarkdown]);
 
-  // Clear editor
+  // Clear
   const handleClear = useCallback(() => {
-    if (confirm('Are you sure you want to clear all content? This cannot be undone.')) {
+    if (confirm('Are you sure you want to clear all content?')) {
       setMarkdown('');
       setHasUnsavedChanges(true);
     }
   }, [setMarkdown]);
 
-  // Download as .md file (Bonus: 5 marks)
+  // Download
   const handleDownload = useCallback(() => {
     try {
       const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
@@ -126,46 +77,58 @@ export const Home = () => {
     }
   }, [markdown]);
 
-  // Upload .md file (Bonus: 5 marks)
+  // Upload
   const handleUpload = useCallback(() => {
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = '.md,.txt,.markdown';
-    
+
     input.onchange = (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
 
-      // Validate file size (max 5MB)
       if (file.size > 5 * 1024 * 1024) {
-        alert('File is too large. Maximum size is 5MB.');
+        alert('File is too large. Max size is 5MB.');
         return;
       }
 
       const reader = new FileReader();
-      
       reader.onload = (event) => {
-        try {
-          const content = event.target?.result;
-          if (typeof content === 'string') {
-            setMarkdown(content);
-            setHasUnsavedChanges(true);
-          }
-        } catch (error) {
-          console.error('File reading failed:', error);
-          alert('Failed to read file');
+        const content = event.target?.result;
+        if (typeof content === 'string') {
+          setMarkdown(content);
+          setHasUnsavedChanges(true);
         }
       };
-      
-      reader.onerror = () => {
-        alert('Failed to read file');
-      };
-      
+      reader.onerror = () => alert('Failed to read file');
       reader.readAsText(file);
     };
-    
+
     input.click();
   }, [setMarkdown]);
+
+  // ✅ Resizing handlers
+  const handleMouseMove = (e) => {
+    if (!isResizing || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const newWidth = ((e.clientX - rect.left) / rect.width) * 100;
+    if (newWidth >= 20 && newWidth <= 80) {
+      setEditorWidth(newWidth);
+    }
+  };
+
+  const handleMouseUp = () => setIsResizing(false);
+
+  useEffect(() => {
+    if (isResizing) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+    }
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isResizing]);
 
   return (
     <div className="h-screen flex flex-col">
@@ -177,29 +140,34 @@ export const Home = () => {
         onUpload={handleUpload}
         hasUnsavedChanges={hasUnsavedChanges}
       />
-      
-      {/* Main Content - Side by Side on Desktop, Stacked on Mobile */}
-      <main className="flex-1 flex flex-col lg:flex-row overflow-hidden">
-        {/* Editor Panel */}
-        <section 
-          className="w-full lg:w-1/2 h-1/2 lg:h-full border-b lg:border-b-0 lg:border-r border-gray-200"
-          aria-label="Markdown editor section"
+
+      {/* Main Content with resizable layout */}
+      <main
+        ref={containerRef}
+        className="flex-1 flex overflow-hidden"
+        style={{ cursor: isResizing ? 'col-resize' : 'default' }}
+      >
+        {/* Editor */}
+        <section
+          className="relative h-full border-r border-gray-200"
+          style={{ width: `${editorWidth}%` }}
         >
-          <Editor 
-            value={markdown} 
-            onChange={handleMarkdownChange}
+          <Editor value={markdown} onChange={handleMarkdownChange} />
+
+          {/* Resize Handle */}
+          <div
+            className="absolute top-0 right-0 h-full w-1 bg-gray-300 hover:bg-gray-400 cursor-col-resize"
+            onMouseDown={() => setIsResizing(true)}
+            title="Drag to resize"
           />
         </section>
-        
-        {/* Preview Panel */}
-        <section 
-          className="w-full lg:w-1/2 h-1/2 lg:h-full bg-gray-50"
-          aria-label="Markdown preview section"
+
+        {/* Preview */}
+        <section
+          className="h-full bg-gray-50 overflow-auto"
+          style={{ width: `${100 - editorWidth}%` }}
         >
-          <Preview 
-            html={html} 
-            isLoading={isLoading}
-          />
+          <Preview html={html} isLoading={isLoading} />
         </section>
       </main>
     </div>
