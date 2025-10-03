@@ -82,3 +82,16 @@ cd markdown-preview-app
 
 ---
 
+2. Install dependencies:
+
+```bash
+bashnpm install
+```
+
+3. Start development server:
+
+```bash
+bashnpm run dev
+```
+
+4. Open browser at https://your-app.vercel.app
