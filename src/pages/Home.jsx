@@ -68,10 +68,7 @@ console.log(greet('World'));
 **Start editing** to see your changes in real-time!
 `;
 
-/**
- * Home Page - Main application
- * Combines all components and features
- */
+
 export const Home = () => {
   // Hooks
   const [savedMarkdown, setSavedMarkdown] = useLocalStorage(
@@ -108,7 +105,7 @@ export const Home = () => {
     }
   }, [setMarkdown]);
 
-  // Download as .md file (Bonus: 5 marks)
+  // Download as .md file
   const handleDownload = useCallback(() => {
     try {
       const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
@@ -126,7 +123,7 @@ export const Home = () => {
     }
   }, [markdown]);
 
-  // Upload .md file (Bonus: 5 marks)
+  // Upload .md file
   const handleUpload = useCallback(() => {
     const input = document.createElement('input');
     input.type = 'file';
@@ -136,7 +133,7 @@ export const Home = () => {
       const file = e.target.files?.[0];
       if (!file) return;
 
-      // Validate file size (max 5MB)
+      // Validate file size
       if (file.size > 5 * 1024 * 1024) {
         alert('File is too large. Maximum size is 5MB.');
         return;

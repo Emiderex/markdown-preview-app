@@ -8,7 +8,7 @@ export const NotFound = () => {
                  bg-white text-gray-900 px-4 transition-colors duration-300"
     >
       <div className="max-w-md w-full text-center">
-        {/* Big 404 Text */}
+        {/* The 404 text */}
         <h1 className="text-9xl font-extrabold text-black mb-4 tracking-tight animate-fade-in">
           404
         </h1>

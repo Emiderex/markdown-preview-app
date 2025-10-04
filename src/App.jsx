@@ -4,13 +4,7 @@ import { ErrorTest } from './pages/ErrorTest';
 import { NotFound } from './components/NotFound';
 import ErrorBoundary from './components/ErrorBoundary';
 
-/**
- * Main App Component with Routing
- * Requirements met:
- * - Error boundary wrapping
- * - Route for error testing
- * - 404 page for undefined routes
- */
+
 function App() {
   return (
     <ErrorBoundary>

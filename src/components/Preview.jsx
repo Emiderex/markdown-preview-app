@@ -1,16 +1,9 @@
 import { useEffect, useRef, memo } from 'react';
 
-/**
- * Preview Component - Rendered Markdown display
- * Requirements met:
- * - Real-time HTML rendering
- * - Proper display of all Markdown elements
- * - Semantic HTML with ARIA attributes
- */
 const PreviewComponent = ({ html, isLoading = false }) => {
   const previewRef = useRef(null);
 
-  // Auto-scroll to bottom on new content (optional UX improvement)
+  // Auto-scroll to bottom on new content (Additional UX feature)
   useEffect(() => {
     if (previewRef.current) {
       const isScrolledToBottom = 

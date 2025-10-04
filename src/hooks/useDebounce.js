@@ -1,9 +1,5 @@
 import { useState, useEffect } from 'react';
 
-/**
- * Debounces a value to improve performance
- * Prevents excessive re-renders when typing
- */
 export const useDebounce = (value, delay = 300) => {
   const [debouncedValue, setDebouncedValue] = useState(value);
 

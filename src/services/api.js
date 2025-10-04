@@ -1,12 +1,7 @@
  const BASE_URL = 'https://api.oluwasetemi.dev';
 
-/**
- * API Service for saving/loading markdown
- * Bonus Feature: API Integration
- */
-
 export const api = {
-  // Save markdown to API
+
   async saveDocument(title, content) {
     try {
       const response = await fetch(`${BASE_URL}/markdown`, {
@@ -32,7 +27,6 @@ export const api = {
     }
   },
 
-  // Get all documents
   async getDocuments() {
     try {
       const response = await fetch(`${BASE_URL}/markdown`);

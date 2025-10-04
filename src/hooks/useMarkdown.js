@@ -6,10 +6,9 @@ export const useMarkdown = (initialValue = '') => {
   const [markdown, setMarkdown] = useState(initialValue);
   const [isLoading, setIsLoading] = useState(false);
   
-  // Debounce markdown for performance
   const debouncedMarkdown = useDebounce(markdown, 150);
   
-  // Memoize HTML to prevent unnecessary re-parsing
+  // Preventing unnecessary re-parsing
   const html = useMemo(() => {
     setIsLoading(true);
     try {

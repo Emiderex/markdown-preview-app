@@ -1,10 +1,7 @@
 import { Download, Upload, Save, Trash2, FileText } from 'lucide-react';
 import { Button } from './ui/Button';
 
-/**
- * Toolbar Component - Main action buttons
- * Includes file operations for bonus marks
- */
+
 export const Toolbar = ({ 
   onSave, 
   onClear, 
