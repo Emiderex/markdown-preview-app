@@ -16,7 +16,7 @@ A full-featured, real-time Markdown editor and preview application built with Re
 * 404 Page - Custom not found page for undefined routes
 * Loading States - Visual feedback during parsing
 
-### Bonus Features
+### Features
 
 * Syntax Highlighting - CodeMirror integration for enhanced editing
 * File Operations - Import .md files and export as .md
@@ -27,31 +27,6 @@ A full-featured, real-time Markdown editor and preview application built with Re
 
 **Live Application**: [https://markdown-preview-app-virid.vercel.app/](https://markdown-preview-app-virid.vercel.app/)
 
-## Requirements Met
-
-* **Core Functionality**:
-
-  * Markdown input and real-time preview
-  * Proper rendering of all Markdown elements
-  * Side-by-side/stacked responsive layout
-  * Error boundary implementation
-  * Custom 404 page
-  * Loading states
-
-* **UI/UX**: 
-
-  * Semantic HTML with ARIA attributes
-  * Responsive design (mobile-first)
-  * Consistent styling with Tailwind CSS
-  * Professional appearance
-  * Keyboard navigation support
-
-* **Bonus Features**: 
-
-  * Syntax highlighting with CodeMirror
-  * File upload/download operations
-  * Local storage persistence
-  * API integration for saving/loading
 
 ## Technology Stack
 
@@ -85,13 +60,13 @@ cd markdown-preview-app
 2. ## Install dependencies:
 
 ```bash
-bashnpm install
+npm install
 ```
 
 3. ## Start development server:
 
 ```bash
-bashnpm run dev
+npm run dev
 ```
 
 4. ## Open Browser
@@ -207,7 +182,7 @@ const response = await fetch('https://api.oluwasetemi.dev/markdown', {
 
 ## Deployment
 
-### Vercel (Recommended)
+### Vercel
 
 ```bash
 # Install Vercel CLI
@@ -216,15 +191,6 @@ npm i -g vercel
 # Deploy
 vercel
 ```
-
-### Netlify
-
-```bash
-# Build the project
-npm run build
-```
-
-Deploy the `dist/` folder to Netlify.
 
 ---
 
