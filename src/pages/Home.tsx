@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { Editor } from '../components/Editor';
+import Editor from '../components/Editor';
 import { Preview } from '../components/Preview';
 import { Toolbar } from '../components/Toolbar';
 import { useMarkdown } from '../hooks/useMarkdown';
@@ -68,8 +68,7 @@ console.log(greet('World'));
 **Start editing** to see your changes in real-time!
 `;
 
-
-export const Home = () => {
+const Home = () => {
   // Hooks
   const [savedMarkdown, setSavedMarkdown] = useLocalStorage(
     'markdown-content', 
@@ -79,7 +78,7 @@ export const Home = () => {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   // Track unsaved changes
-  const handleMarkdownChange = useCallback((newMarkdown) => {
+  const handleMarkdownChange = useCallback((newMarkdown: string) => {
     setMarkdown(newMarkdown);
     setHasUnsavedChanges(newMarkdown !== savedMarkdown);
   }, [setMarkdown, savedMarkdown]);
@@ -129,8 +128,9 @@ export const Home = () => {
     input.type = 'file';
     input.accept = '.md,.txt,.markdown';
     
-    input.onchange = (e) => {
-      const file = e.target.files?.[0];
+    input.onchange = (e: Event) => {
+      const target = e.target as HTMLInputElement;
+      const file = target.files?.[0];
       if (!file) return;
 
       // Validate file size
@@ -141,7 +141,7 @@ export const Home = () => {
 
       const reader = new FileReader();
       
-      reader.onload = (event) => {
+      reader.onload = (event: ProgressEvent<FileReader>) => {
         try {
           const content = event.target?.result;
           if (typeof content === 'string') {
@@ -202,3 +202,5 @@ export const Home = () => {
     </div>
   );
 };
+
+export default Home;

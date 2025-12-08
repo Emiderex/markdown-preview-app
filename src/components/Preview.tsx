@@ -1,7 +1,8 @@
 import { useEffect, useRef, memo } from 'react';
+import { PreviewProps } from '../types';
 
-const PreviewComponent = ({ html, isLoading = false }) => {
-  const previewRef = useRef(null);
+const PreviewComponent: React.FC<PreviewProps> = ({ html, isLoading = false }) => {
+  const previewRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom on new content (Additional UX feature)
   useEffect(() => {
