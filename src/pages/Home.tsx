@@ -24,7 +24,9 @@ A **real-time** markdown editor with live preview. Start typing to see the magic
 - Item 2
   - Nested item 2.1
   - Nested item 2.2
+  - Nested item 2.3
 - Item 3
+  - Nested item 3.1
 
 #### Ordered List
 1. First item
