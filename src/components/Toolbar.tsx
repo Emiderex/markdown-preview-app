@@ -1,8 +1,9 @@
+import React from 'react';
 import { Download, Upload, Save, Trash2, FileText } from 'lucide-react';
 import { Button } from './ui/Button';
+import { ToolbarProps } from '../types';
 
-
-export const Toolbar = ({ 
+export const Toolbar: React.FC<ToolbarProps> = ({ 
   onSave, 
   onClear, 
   onDownload, 
@@ -35,6 +36,7 @@ export const Toolbar = ({
             onClick={onUpload}
             aria-label="Import markdown file"
             title="Import .md file"
+            className=""
           >
             <Upload className="w-4 h-4 mr-2" />
             <span className="hidden sm:inline">Import</span>
@@ -45,6 +47,7 @@ export const Toolbar = ({
             onClick={onDownload}
             aria-label="Export markdown file"
             title="Download as .md file"
+            className=""
           >
             <Download className="w-4 h-4 mr-2" />
             <span className="hidden sm:inline">Export</span>
@@ -55,6 +58,7 @@ export const Toolbar = ({
             onClick={onSave}
             aria-label="Save to local storage"
             title="Save to local storage"
+            className=""
           >
             <Save className="w-4 h-4 mr-2" />
             <span className="hidden sm:inline">Save</span>
@@ -65,6 +69,7 @@ export const Toolbar = ({
             onClick={onClear}
             aria-label="Clear editor"
             title="Clear all content"
+            className=""
           >
             <Trash2 className="w-4 h-4 mr-2" />
             <span className="hidden sm:inline">Clear</span>

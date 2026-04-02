@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import React, { useRef } from "react";
 import { cn } from "../utils/cn";
+import { EditorProps } from "../types";
 
 /**
  * Editor Component - Markdown input area
@@ -8,8 +9,8 @@ import { cn } from "../utils/cn";
  * - Proper ARIA labels for accessibility
  * - Semantic HTML
  */
-export const Editor = ({ value, onChange, className = "" }) => {
-  const textareaRef = useRef(null);
+const Editor: React.FC<EditorProps> = ({ value, onChange, className = "" }) => {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   return (
     <div className={cn("h-full flex flex-col bg-white", className)}>
@@ -35,12 +36,12 @@ export const Editor = ({ value, onChange, className = "" }) => {
 
 - List item 1
 - List item 2
-```javascript
+````javascript
 const code = 'example';
 ```"
         aria-labelledby="editor-label"
         aria-describedby="editor-description"
-        spellCheck="false"
+        spellCheck={false}
       />
 
       {/* Hidden description for screen readers */}
@@ -50,3 +51,5 @@ const code = 'example';
     </div>
   );
 };
+
+export default Editor;

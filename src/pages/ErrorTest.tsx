@@ -1,18 +1,17 @@
 import { useState } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 
-export const ErrorTest = () => {
+const ErrorTest = () => {
   const [shouldError, setShouldError] = useState(false);
   const [reloaded, setReloaded] = useState(false);
 
   if (shouldError && !reloaded) {
-    // Instead of actually throwing the error, we show an error screen
     return (
       <div className="min-h-screen flex items-center justify-center bg-white px-4">
         <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8 text-center border border-gray-200">
           <AlertTriangle className="w-16 h-16 text-red-500 mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-gray-900 mb-2">Something went wrong!</h1>
-          <p className="text-gray-600 mb-6">Don’t worry — you can reload and try again.</p>
+          <p className="text-gray-600 mb-6">Don't worry — you can reload and try again.</p>
           
          <div className="flex justify-center">
             <button
@@ -66,3 +65,5 @@ export const ErrorTest = () => {
     </div>
   );
 };
+
+export default ErrorTest;  // ← Changed from: export const ErrorTest
